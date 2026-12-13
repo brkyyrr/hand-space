@@ -2,7 +2,7 @@
 
 Play music in the air with your bare hands. No headset or special hardware: just a browser and any camera.
 
-*[Türkçe](README.md)*
+**[Try it in your browser](https://brkyyrr.github.io/hand-space/)** · [Türkçe](README.md)
 
 ![Thin hand skeletons and floating spheres drawn over a camera image](docs/demo.gif)
 

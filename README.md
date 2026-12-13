@@ -2,7 +2,7 @@
 
 Ellerini kameraya göster, havada müzik çal. Gözlük veya özel donanım gerekmez; tarayıcı ve herhangi bir kamera yeter.
 
-*[English](README.en.md)*
+**[Tarayıcında dene](https://brkyyrr.github.io/hand-space/)** · [English](README.en.md)
 
 ![Kameradaki ellerin üstünde ince iskelet ve havada duran küreler](docs/demo.gif)
 
