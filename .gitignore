@@ -1,0 +1,9 @@
+# Kişisel kayıtlar ve başkasına ait videolar
+*.mp4
+*.MP4
+*.webm
+*.mov
+
+.claude/
+node_modules/
+__pycache__/

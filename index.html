@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand Space</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#070a09;--fg:#e9eee9;--muted:#9caaa2;--edge:#33413a;--mint:#46e8ba}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
+video{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none}
+#intro{position:fixed;inset:0;display:grid;align-content:center;justify-items:start;gap:18px;padding:24px max(24px,9vw);overflow:auto}
+h1{margin:0;font-size:clamp(40px,7vw,84px);font-weight:300;letter-spacing:-.045em;line-height:1}
+#intro p{margin:0;max-width:52ch;color:var(--muted);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button,select{font:inherit;color:var(--fg);background:#141b18e6;border:1px solid var(--edge);border-radius:6px;padding:9px 14px;cursor:pointer}
+button:hover,select:hover{border-color:#7fa592}
+button:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:disabled{opacity:.5;cursor:wait}
+#start{background:var(--mint);border-color:var(--mint);color:#04231a;font-weight:600}
+#intro .small{font-size:13px}
+a{color:var(--mint)}
+#intro #status{min-height:1.5em;font-size:14px}
+#intro #status.error{color:#ffb4a8}
+#hud{position:fixed;left:20px;top:16px;white-space:pre-line;font-size:13px;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+#bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);justify-content:center}
+#camera{position:fixed;right:20px;top:16px;max-width:260px;transition:opacity .3s}
+#record[aria-pressed=true]{background:#a3281f;border-color:#d2564c}
+#hud,#bar{display:none;transition:opacity .3s}
+.live canvas{visibility:visible}
+.live #intro{display:none}
+.live #hud{display:block}
+.live #bar{display:flex}
+.live.idle #hud,.live.idle #camera:not(:focus),.live.idle #bar:not(:focus-within){opacity:0}
+.live.idle{cursor:none}
+@media (prefers-reduced-motion:reduce){#hud,#bar{transition:none}}
+</style>
+</head>
+<body>
+<video id="source" playsinline muted></video>
+<canvas id="view" width="1920" height="1080"></canvas>
+
+<main id="intro">
+  <h1>Hand Space</h1>
+  <p>Ellerini kameraya göster. İşaret parmağın bir küreye girince ses çalar; başparmağınla birleşince ses sürer, elini yükseltince incelir. Tarz düğmesi çan ve elektro arasında geçer.</p>
+  <div class="row">
+    <button id="start" type="button">Kamerayı aç</button>
+    <button id="sample" type="button" hidden>Örnek videoyla dene</button>
+  </div>
+  <p id="status" role="status">El takibi modeli yükleniyor…</p>
+  <p class="small">Kamera görüntüsü cihazından çıkmaz.</p>
+  <p class="small">Esin kaynağı: Ewan Qian, <a href="https://github.com/ewanqian/performable-music">HAND / SPACE / OSC</a></p>
+</main>
+
+<div id="hud"></div>
+<select id="camera" aria-label="Kamera" hidden></select>
+<div id="bar" class="row">
+  <button id="mirror" type="button" title="A tuşu"></button>
+  <button id="format" type="button" title="B tuşu"></button>
+  <button id="zones" type="button" title="R tuşu">Küreleri hizala</button>
+  <button id="sound" type="button" title="S tuşu"></button>
+  <button id="style" type="button" title="T tuşu"></button>
+  <button id="dim" type="button" title="K tuşu"></button>
+  <button id="record" type="button" title="V tuşu" aria-pressed="false">Video kaydı</button>
+  <button id="home" type="button">Başa dön</button>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
