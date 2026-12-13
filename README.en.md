@@ -2,7 +2,7 @@
 
 Play music in the air with your bare hands. No headset or special hardware: just a browser and any camera.
 
-**[Try it in your browser](https://brkyyrr.github.io/hand-space/)** · [Türkçe](README.md)
+*[Türkçe](README.md)*
 
 ![Thin hand skeletons and floating spheres drawn over a camera image](docs/demo.gif)
 
@@ -29,6 +29,8 @@ There are four styles: **bell** (çan), **electro** (elektro), **electro + beat*
 ## Run it
 
 You need [Python 3](https://www.python.org/downloads/) and Chrome. There are no packages to install.
+
+Without Git: choose **Code > Download ZIP** at the top of this page, extract it and run `python serve.py` in that folder.
 
 ```
 git clone https://github.com/brkyyrr/hand-space.git

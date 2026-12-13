@@ -2,7 +2,7 @@
 
 Ellerini kameraya göster, havada müzik çal. Gözlük veya özel donanım gerekmez; tarayıcı ve herhangi bir kamera yeter.
 
-**[Tarayıcında dene](https://brkyyrr.github.io/hand-space/)** · [English](README.en.md)
+*[English](README.en.md)*
 
 ![Kameradaki ellerin üstünde ince iskelet ve havada duran küreler](docs/demo.gif)
 
@@ -29,6 +29,8 @@ Dört tarz var: **çan**, **elektro**, **elektro + ritim** (124 BPM) ve **tekno*
 ## Çalıştırma
 
 [Python 3](https://www.python.org/downloads/) ve Chrome gerekir. Kurulacak paket yok.
+
+Git kullanmıyorsan sayfanın üstündeki yeşil **Code** düğmesinden **Download ZIP**'i seç, arşivi aç ve o klasörde `python serve.py` çalıştır.
 
 ```
 git clone https://github.com/brkyyrr/hand-space.git
